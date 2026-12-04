@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nova75-gif-studio"
+version = "1.0.0"
+description = "Hardware-tested GIF converter, stitcher, inspector, and preview generator for AULA Nova75 (240x135 1.14\" TFT screen)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+pixel = [
+    "numpy>=1.26.0",
+]
+
+[project.scripts]
+nova75-gif = "nova75_gif.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nova75_gif*"]
